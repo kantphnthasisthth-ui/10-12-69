@@ -4,7 +4,7 @@ include('config.php');
 
 if(isset($_POST['login_admin'])){
     if($_POST['username']){
-        $stmt = $conn->prepare("SELECT * FROM user WHERE username = :u AND password :p AND role = 'admin'");
+        $stmt = $conn->prepare("SELECT * FROM user WHERE username = :u AND password = :p AND role = 'admin'");
         $stmt->execute([
             ':u' => trim($_POST['username']),
             ':p' => trim($_POST['password'])
@@ -15,13 +15,14 @@ if(isset($_POST['login_admin'])){
             $_SESSION['id'] = $row['id'];
             $_SESSION['username'] = $row['username'];
             $_SESSION['role'] = 'admin';
-            header("Location:index_user.php");
+            header("Location:index_admin.php");
             exit();
         }
     }
     echo "<script>alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง!');
     window.location='login_admin.php';
     </script>";
+    exit();
 }
 ?>
 <!DOCTYPE html>
