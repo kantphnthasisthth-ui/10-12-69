@@ -1,29 +1,28 @@
 <?php
 session_start();
-include("config.php");
+include('config.php');
 
-if(isset($_POST['login'])){
+if(isset($_POST['login_admin'])){
     if($_POST['username']){
-        $stmt = $conn->prepare("SELECT * FROM user WHERE username = :un AND password = :pa AND role = 'admin'");
+        $stmt = $conn->prepare("SELECT * FROM user WHERE username = :u AND password :p AND role = 'admin'");
         $stmt->execute([
-            ':un' => trim($_POST['username']),
-            ':pa' => trim($_POST['password'])
+            ':u' => trim($_POST['username']),
+            ':p' => trim($_POST['password'])
         ]);
         $row = $stmt->fetch();
 
         if($row){
             $_SESSION['id'] = $row['id'];
-            $_SESSION['admin_user'] = $row['username'];
+            $_SESSION['username'] = $row['username'];
             $_SESSION['role'] = 'admin';
-            header("Location:index_admin.php");
+            header("Location:index_user.php");
             exit();
         }
     }
-        echo "<script>alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบข้อมูลของคุณเเละลองใหม่อีกครั้ง');
-        window.location='login_admin.php';
-        </script>";
-        exit();
-    }
+    echo "<script>alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง!');
+    window.location='login_admin.php';
+    </script>";
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -40,69 +39,74 @@ if(isset($_POST['login'])){
         }
         body{
             background: #fff;
+            color: #000;
         }
-        .card{
-            background: #fff;
-            box-shadow: #1a6b59;
-            margin-top: 25%;
-            padding: 35px 15px 15px 15px;
-            height: 50vh;
+        .card-box{
+            margin-top: 95px;
+            box-shadow: 0 4px 8px #05c595;
+            padding: 25px;
+            border-radius: 12px;
         }
-        .input-box{
-            width: 100%;
-            height: 35px;
-            padding: 15px;
-            margin-top: 15px;
+        .logo{
+            margin-bottom: 25px;
+            font-size: 55px;
+            color: #ffffff;
+            text-shadow: 0 2px 4px #000000;
         }
         .btn-anim{
             transition: transform 0.18s ease;
             background: 0.18s ease;
             box-shadow: 0.18s ease;
-            background: #0dd397;
-            width: 55px;
+            width: 80px;
         }
         .btn-anim:hover{
             transform: translateY(-4px);
+            box-shadow: 0 2px 4px #05c595;
             color: #fff;
-            box-shadow: #6dd8b4;
         }
         .btn-anim:active{
             transform: scale(0.97);
-            background: #dddddd;
-            box-shadow: 0 2px 4px #287061;
         }
     </style>
 </head>
 <body>
-    <center>
-    <div class="cotainer py-4" style="max-width: 30%">
-        <div class="card">
-            <h1 class="brand">WELCOME</h1>
-            <form action="" method="POST">
+    <div class="row justify-content-center">
+        <div class="container" style="max-width: 35%">
+            <div class="card-box">
+                <div class="md-9">
+                    <center><h1 class="logo fw-bold">ECO VALUE</h1></center>
+
+                <form action="" method="POST">
+                
+                <center>
                 <div class="mb-4">
                     <label for="username" class="col-2 col-form-label"></label>
-                    <div class="col-8">
-                    <input type="text" class="input-box" name="username" placeholder="กรอกชื่อผู้ใช้" required>
+                    <div class="col-10">
+                        <input type="text" class="form-control" name="username" placeholder="&nbsp; กรอกชื่อผู้ใช้ (Username)" required>
                     </div>
-                </div>
+                </div><br>
 
                 <div class="mb-4">
                     <label for="password" class="col-2 col-form-label"></label>
-                    <div class="col-8">
-                    <input type="text" class="input-box" name="password" placeholder="กรอกรหัสผ่าน" required>
+                    <div class="col-10">
+                        <input type="password" class="form-control" name="password" placeholder=" &nbsp;กรอกรหัสผ่าน (Password)" 
+                        required>
                     </div>
-                </div>
+                </div><br>
 
+                
                 <div class="mb-4">
                     <label for="submit" class="col-2 col-form-label"></label>
                     <div class="col-8">
-                    <input type="submit" name="login" class="btn-solid btn-anim" value="LOGIN">
-                    <input type="reset" name="reset" class="btn-solid btn-anim" value="ยกเลิก">
+                        <input type="submit" class="btn-solid btn-anim" name="login_admin" style="background: #e2e2e2;" value="เข้าสู่ระบบ">
+                        <a href="forgot_password.php" class="btn-solid  btn-anim" style="background: #e2e2e2;">ลืมรหัสผ่าน?</a>
                     </div>
-                </div>
+                </div></center>
             </form>
+
+                </div>
+            </div>
         </div>
-    </div></center>
-    
+    </div>
 </body>
 </html>
